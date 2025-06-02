@@ -157,13 +157,13 @@ const App = () => {
                   const inProgressActions = actions.filter((action) =>
                     action.type === "updateCard" &&
                     action.data.listAfter.name.toLowerCase().includes("in progress")
-                  );
+                  ).reverse();
                   const outOfProgressActions = actions.filter((action) =>
                     action.type === "updateCard" &&
                     action.data.listBefore &&
                     action.data.listBefore.name.toLowerCase().includes("in progress") &&
                     action.data.listAfter.id !== action.data.listBefore.id
-                  );
+                  ).reverse();
   
                   let totalTimeInProgress = 0;
   
