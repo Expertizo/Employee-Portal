@@ -62,24 +62,34 @@ const App = () => {
   const calculateDateRange = (filter) => {
     const now = new Date();
     let start = "";
-    let end = now.toISOString().split("T")[0]; // Current date as end date
+    let end = new Date(now);
+    end.setHours(23, 59, 59, 999); // Default to end of the current day
 
     switch (filter) {
       case "currentMonth":
-        start = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().split("T")[0];
+        start = new Date(now.getFullYear(), now.getMonth(), 1);
+        start.setHours(0, 0, 0, 0);
         break;
       case "lastMonth":
-        start = new Date(now.getFullYear(), now.getMonth() - 1, 1).toISOString().split("T")[0];
-        end = new Date(now.getFullYear(), now.getMonth(), 0).toISOString().split("T")[0];
+        start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        start.setHours(0, 0, 0, 0);
+        end = new Date(now.getFullYear(), now.getMonth(), 0);
+        end.setHours(23, 59, 59, 999);
         break;
       case "last3Months":
-        start = new Date(now.getFullYear(), now.getMonth() - 2, 1).toISOString().split("T")[0];
+        start = new Date(now.getFullYear(), now.getMonth() - 3, 1);
+        start.setHours(0, 0, 0, 0);
+        end = new Date(now.getFullYear(), now.getMonth(), 0);
+        end.setHours(23, 59, 59, 999);
         break;
       default:
         break;
     }
 
-    return { start, end };
+    return {
+      start: start ? start.toISOString() : null,
+      end: end.toISOString()
+    };
   };
 
   const handleFilterChange = (selectedFilter) => {
